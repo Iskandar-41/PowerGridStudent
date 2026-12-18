@@ -56,9 +56,19 @@ class Reseau:
 
         return visites == set(self.noeuds)
 
-    def valider_distribution(self, t: Terrain) -> bool:
-        # TODO
-        return False
+     def valider_distribution(self, terrain) -> bool:
+        if not self.valider_reseau():
+            return False
+
+        if self.noeuds[self.noeud_entree] != terrain.get_entree():
+            return False
+
+        for client in terrain.get_clients():
+            if client not in self.noeuds.values():
+                return False
+
+        return True
+ 
 
     def configurer(self, t: Terrain):
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
