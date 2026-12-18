@@ -33,9 +33,28 @@ class Reseau:
     def set_strategie(self, strat: StrategieReseau):
         self.strat = strat
 
-    def valider_reseau(self) -> bool:
-        # TODO
-        return False
+       def valider_reseau(self):
+        if self.noeud_entree not in self.noeuds:
+            return False
+
+        visites = set()
+        pile = [self.noeud_entree]
+
+        while pile:
+            noeud = pile.pop()
+
+            if noeud in visites:
+                continue
+
+            visites.add(noeud)
+
+            for a, b in self.arcs:
+                if a == noeud and b not in visites:
+                    pile.append(b)
+                elif b == noeud and a not in visites:
+                    pile.append(a)
+
+        return visites == set(self.noeuds)
 
     def valider_distribution(self, t: Terrain) -> bool:
         # TODO
